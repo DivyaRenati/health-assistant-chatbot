@@ -1,0 +1,66 @@
+HealthAssistantChatbot - Test & Verification Output
+Generated: 2026-11-27 19:34:19
+
+=== 1. Unit Tests (pytest -v) ===
+Command: .\.venv\Scripts\python.exe -m pytest -v
+Exit Code: 0
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\renati.divya\OneDrive - Subex Limited\Divya\Data Science\AI Projects\HealthAssistantChatbot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\renati.divya\OneDrive - Subex Limited\Divya\Data Science\AI Projects\HealthAssistantChatbot
+plugins: anyio-4.16.0, langsmith-0.16.2
+collecting ... collected 5 items
+
+tests/test_chatbot.py::test_parse_medlineplus_xml_strips_html PASSED     [ 20%]
+tests/test_chatbot.py::test_detect_emergency_flags_red_flags PASSED      [ 40%]
+tests/test_chatbot.py::test_extract_search_terms_removes_filler_words PASSED [ 60%]
+tests/test_chatbot.py::test_graph_routes_emergency_without_calling_llm PASSED [ 80%]
+tests/test_chatbot.py::test_graph_retrieves_and_generates_guidance PASSED [100%]
+
+============================== 5 passed in 1.06s ==============================
+
+=== 2. CLI Test - Normal Symptom Query ===
+Command: .\.venv\Scripts\python.exe -m health_assistant.cli --query I have a sore throat, mild fever, and body aches for two days
+Exit Code: 0
+
+Loading Hugging Face model (Qwen/Qwen2.5-0.5B-Instruct)...
+
+Assistant:
+Based on the symptoms you've described, it sounds like you may be experiencing symptoms of swine flu. Here are some possible conditions and recommended next steps:
+
+### Possible Conditions:
+1. **Infectious Mononucleosis (Mono)** - This is a viral infection that primarily affects teenagers and young adults.
+   - **Recommended Next Steps**: Rest, drink plenty of fluids, avoid close contact with others, and consider taking over-the-counter medications like acetaminophen or ibuprofen to manage fever and pain. If your symptoms worsen or persist beyond two days, consult a healthcare provider.
+
+2. **H1N1 Flu** - Also known as swine flu, this is a viral infection that can affect anyone, regardless of age or health status.
+   - **Recommended Next Steps**: Continue rest, stay hydrated, and monitor your symptoms. If you experience severe symptoms like difficulty breathing, persistent high fever, or severe abdominal pain, seek medical attention immediately.
+
+### Clarifying Questions:
+1. **Duration:** How long have you had these symptoms?
+2. **Severity:** Are they worsening or improving?
+3. **Other Symptoms:** Do you have any additional symptoms besides those mentioned (fever, sore throat, body aches)?
+
+If you're concerned about your health, please reach out to a healthcare provider for further evaluation and guidance.
+Sources (NIH MedlinePlus):
+- H1N1 Flu (Swine Flu): https://medlineplus.gov/h1n1fluswineflu.html
+- Infectious Mononucleosis: https://medlineplus.gov/infectiousmononucleosis.html
+- Bird Flu: https://medlineplus.gov/birdflu.html
+
+Disclaimer: This chatbot provides general health information sourced from NIH MedlinePlus for educational purposes only. It is not a medical diagnosis or a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider.
+
+=== 3. CLI Test - Emergency Red-Flag Triage ===
+Command: .\.venv\Scripts\python.exe -m health_assistant.cli --query I have sudden chest pain and trouble breathing
+Exit Code: 0
+
+Loading Hugging Face model (Qwen/Qwen2.5-0.5B-Instruct)...
+
+Assistant:
+URGENT MEDICAL WARNING: Your message mentions potential emergency symptom(s): chest pain, trouble breathing.
+
+Next Steps:
+- Call your local emergency number (e.g., 911 in the US/Canada) or go to the nearest emergency room immediately.
+- Do not drive yourself if you feel dizzy, faint, or short of breath.
+- If you are experiencing a mental health crisis, call or text 988 (US/Canada).
+
+Disclaimer: This chatbot provides general health information sourced from NIH MedlinePlus for educational purposes only. It is not a medical diagnosis or a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider.
