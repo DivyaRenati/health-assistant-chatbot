@@ -1,0 +1,74 @@
+(.venv) PS C:\Users\renati.divya\OneDrive - Subex Limited\Divya\Data Science\AI Projects\HealthSymptomChatbot> python -m health_chatbot.cli
+Loading Hugging Face model (Qwen/Qwen2.5-0.5B-Instruct)...
+Loading weights: 100%|██████████████████████████████████████████| 290/290 [00:00<00:00, 374.20it/s]
+
+Health Symptom Chatbot (NIH MedlinePlus + LangGraph + Hugging Face)
+Describe your symptoms. Type '/reset' for a new session or '/quit' to exit.
+
+You: I am having headache and Dizziness without Metformin Tablet.   
+
+Assistant:
+Based on the information provided:
+
+1. **Possible Conditions**:
+   - Temporomandibular Disorders (TMDs)
+   - Diabetic Retinopathy
+
+2. **Recommended Next Steps & Self-Care**:
+   - Seek medical evaluation by a healthcare provider.
+   - Consider lifestyle modifications such as regular exercise, stress reduction techniques, and maintaining a healthy diet.
+   - If symptoms persist or worsen, consult a specialist like an orthopedic surgeon or a neurologist.
+
+3. **Clarifying Questions**:
+   - How long has this been going on?
+   - Have there been any changes in your daily activities or work?
+   - Is there anything else unusual happening around the time of the headache and dizziness?
+
+Remember, while I've tried to provide accurate information based on the given context, it's important to seek professional medical advice if you're experiencing persistent symptoms.
+Sources (NIH MedlinePlus):
+- Blood Glucose: https://medlineplus.gov/bloodglucose.html
+- Temporomandibular Disorders: https://medlineplus.gov/temporomandibulardisorders.html
+
+Disclaimer: This chatbot provides general health information sourced from NIH MedlinePlus for educational purposes only. It is not a medical diagnosis or a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider.
+
+You: I was diagnosed with PCOS and I was taking Metformin through my entire pregnancy journey
+Deserializing unregistered type health_chatbot.medlineplus.HealthTopic from checkpoint. This will be blocked in a future version. Set LANGGRAPH_STRICT_MSGPACK=true to block now, or add to allowed_msgpack_modules to allow explicitly: [('health_chatbot.medlineplus', 'HealthTopic')]
+
+Assistant:
+Based on the information provided:
+
+1. **Possible Conditions**:
+   - Polycystic Ovary Syndrome (PCOS)
+
+2. **Recommended Next Steps & Self-Care**:
+   - Continue taking Metformin as prescribed by your healthcare provider.
+   - Monitor your blood sugar levels regularly.
+   - Maintain a healthy lifestyle including a balanced diet and regular physical activity.
+   - Avoid smoking and limit alcohol consumption.
+   - Regular check-ups with your healthcare provider to monitor your progress and adjust treatment as needed.
+
+3. **Clarifying Questions**:
+   - Are there any specific concerns regarding the timing of starting Metformin after becoming pregnant?
+   - Do you need additional guidance on managing your PCOS post-pregnancy?
+   - Are there any medications or supplements you should avoid while pregnant?
+
+Remember, while I've tried to provide accurate information based on the given context, it's important to seek professional medical advice if you're experiencing persistent symptoms or complications related to your PCOS management. Always consult a qualified healthcare provider for personalized medical recommendations.
+Sources (NIH MedlinePlus):
+- Polycystic Ovary Syndrome: https://medlineplus.gov/polycysticovarysyndrome.html
+- Metabolic Syndrome: https://medlineplus.gov/metabolicsyndrome.html
+- Diabetes: https://medlineplus.gov/diabetes.html
+
+Disclaimer: This chatbot provides general health information sourced from NIH MedlinePlus for educational purposes only. It is not a medical diagnosis or a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider.
+
+You: ok, thank you
+
+Assistant:
+You're welcome! If you have any further questions or need additional assistance, feel free to ask. Safe travels!
+Sources (NIH MedlinePlus):
+- Hepatitis A: https://medlineplus.gov/hepatitisa.html
+- Hepatitis B: https://medlineplus.gov/hepatitisb.html
+
+Disclaimer: This chatbot provides general health information sourced from NIH MedlinePlus for educational purposes only. It is not a medical diagnosis or a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider.
+
+You: quit
+Goodbye.
